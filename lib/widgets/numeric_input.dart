@@ -120,7 +120,7 @@ class NumericKeypad extends StatelessWidget {
   void _onKey(String key) {
     final c = activeController;
     if (c == null) return;
-    if (key == '±') {
+    if (key == '-') {
       c.toggleSign();
     } else if (key == '⌫') {
       c.backspace();
@@ -131,7 +131,7 @@ class NumericKeypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '±', '0', '⌫'];
+    const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '-', '0', '⌫'];
     final isEnabled = enabled && activeController != null;
     return Container(
       padding: const EdgeInsets.all(14),
@@ -163,7 +163,7 @@ class NumericKeypad extends StatelessWidget {
             crossAxisSpacing: 10,
             childAspectRatio: 2.6,
             children: keys.map((k) {
-              final isSpecial = k == '±' || k == '⌫';
+              final isSpecial = k == '-' || k == '⌫';
               return Material(
                 color: !isEnabled
                     ? Colors.grey.shade100
