@@ -449,6 +449,7 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget _buildKRangeRow(Color color) {
     const signOptions = ['<', '>', '≦', '≧', '='];
     final currentSign = _answers['sign'];
+    final boundController = _controllers['bound'];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -497,6 +498,50 @@ class _QuizScreenState extends State<QuizScreen> {
             _numBox('bound', color),
           ],
         ),
+        const SizedBox(height: 14),
+        // 選んだ記号と入力した値から、今の解答がどんな式になっているかを
+        // その場で表示する。式の意味を意識しながら入力できるようにする。
+        if (boundController != null)
+          AnimatedBuilder(
+            animation: boundController,
+            builder: (context, _) {
+              final boundText = boundController.displayText;
+              final hasAnswer = currentSign != null && boundText.isNotEmpty;
+              return Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                decoration: BoxDecoration(
+                  color: hasAnswer
+                      ? color.withValues(alpha: 0.08)
+                      : Colors.grey.shade100,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: hasAnswer ? color : Colors.grey.shade300,
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'あなたの答え: ',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                    Text(
+                      hasAnswer ? 'k $currentSign $boundText' : 'k ? ?',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: hasAnswer ? color : Colors.grey.shade400,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
       ],
     );
   }
